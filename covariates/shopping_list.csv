@@ -1,0 +1,38 @@
+theme,topic,variable,role,time_range,temporal_resolution,spatial_level,provider,source_url,access,status
+Polio,NPAFP case,Number of non-polio AFP cases,outcome,2018-2023,monthly,Admin 2,GPEI PolIS,https://extranet.who.int/polis/Account/Login,restricted,not-started
+Polio,Polio confirmed case,Number of polio cases,derived-input,2018-2023,event-date,Admin 2 + xy coords,GPEI PolIS,https://extranet.who.int/polis/Account/Login,restricted,not-started
+Polio,Completeness of case investigation,Percent of cases with adequate stool specimens (condition + timeliness),predictor,2018-2023,yearly,Admin 2,GPEI PolIS,https://extranet.who.int/polis/Account/Login,restricted,not-started
+Polio,Polio interval,Months since last polio confirmed case in the same district,predictor,2018-2023,monthly,Admin 2,Self-calculated from GPEI PolIS,https://extranet.who.int/polis/Account/Login,restricted,not-started
+Polio,Polio interval,Months since last polio confirmed case in the same province,predictor,2018-2023,monthly,Admin 2,Self-calculated from GPEI PolIS,https://extranet.who.int/polis/Account/Login,restricted,not-started
+Polio,Polio interval,Months since last polio confirmed case in the same country,predictor,2018-2023,monthly,Admin 2,Self-calculated from GPEI PolIS,https://extranet.who.int/polis/Account/Login,restricted,not-started
+Environment,Rainfall,Rainfall 1-month rolling aggregation (mm),predictor,2018-2023,3x per month,Admin 2,World Food Programme (HDX),https://data.humdata.org/dataset/?dataseries_name=WFP+-+Rainfall+Indicators+at+Subnational+Level,open,not-started
+Environment,Rainfall,Rainfall 1-month rolling aggregation 20-year long-term average (mm),predictor,2018-2023,3x per month,Admin 2,World Food Programme (HDX),https://data.humdata.org/dataset/?dataseries_name=WFP+-+Rainfall+Indicators+at+Subnational+Level,open,not-started
+Environment,Rainfall,Rainfall 1-month anomaly (%),predictor,2018-2023,3x per month,Admin 2,World Food Programme (HDX),https://data.humdata.org/dataset/?dataseries_name=WFP+-+Rainfall+Indicators+at+Subnational+Level,open,not-started
+Environment,Temperature,Average monthly surface temperature (degrees Celsius),predictor,2018-2023,monthly,Country,Our World in Data (Copernicus ERA5),https://ourworldindata.org/grapher/average-monthly-surface-temperature,open,not-started
+Environment,Vegetation,10-day NDVI,predictor,2018-2023,3x per month,Admin 2,World Food Programme (HDX),https://data.humdata.org/search?q=NDVI+at+Subnational+Level,open,not-started
+Environment,Vegetation,NDVI long-term average,predictor,2018-2023,3x per month,Admin 2,World Food Programme (HDX),https://data.humdata.org/search?q=NDVI+at+Subnational+Level,open,not-started
+Environment,Vegetation,10-day NDVI anomaly (%),predictor,2018-2023,3x per month,Admin 2,World Food Programme (HDX),https://data.humdata.org/search?q=NDVI+at+Subnational+Level,open,not-started
+Demographic,Population,Population under 15 years old,offset,2018-2023,monthly,Admin 2,GPEI PolIS,https://extranet.who.int/polis/Account/Login,restricted,not-started
+Health system,Infant mortality,Infant mortality rate per 1000 live births,predictor,2018-2021,yearly,Country,UN IGME,https://childmortality.org/all-cause-mortality/data/download,open,not-started
+Health system,Health financing,Current health expenditure (CHE) as % of GDP,predictor,2018-2021,yearly,Country,WHO GHO,https://apps.who.int/gho/data/node.main.HEALTHFINANCING,open,not-started
+Health system,Health financing,Domestic general government health expenditure (GGHE-D) as % of government expenditure (GGE),predictor,2018-2021,yearly,Country,WHO GHO,https://apps.who.int/gho/data/node.main.HEALTHFINANCING,open,not-started
+Health system,Health financing,Domestic general government health expenditure (GGHE-D) as % of GDP,predictor,2018-2021,yearly,Country,WHO GHO,https://apps.who.int/gho/data/node.main.HEALTHFINANCING,open,not-started
+Conflict,Conflict,Number of conflict events,predictor,2018-2023,monthly,Admin 2,ACLED,https://acleddata.com/data-export-tool/,registration,not-started
+Conflict,Conflict,Number of conflict fatalities,predictor,2018-2023,monthly,Admin 2,ACLED,https://acleddata.com/data-export-tool/,registration,not-started
+Development,Sanitation,Population with basic handwashing facilities at home (%),predictor,2018-2022,yearly,Country,WHO GHO (WASH),https://apps.who.int/gho/data/node.main.46?lang=en,open,not-started
+Development,Sanitation,Population using at least basic sanitation services (%),predictor,2018-2022,yearly,Country,WHO GHO (WASH),https://apps.who.int/gho/data/node.main.46?lang=en,open,not-started
+Development,Sanitation,Population practising open defecation (%),predictor,2018-2022,yearly,Country,WHO GHO (WASH),https://apps.who.int/gho/data/node.main.46?lang=en,open,not-started
+Development,Sanitation,Population using at least basic drinking-water services (%),predictor,2018-2022,yearly,Country,WHO GHO (WASH),https://apps.who.int/gho/data/node.main.46?lang=en,open,not-started
+Development,Sanitation,Population using safely managed drinking-water services (%),predictor,2018-2022,yearly,Country,WHO GHO (WASH),https://apps.who.int/gho/data/node.main.46?lang=en,open,not-started
+Development,GNI and GDP,GNI per capita PPP (current international $),predictor,2018-2022,yearly,Country,World Bank Open Data,https://data.worldbank.org/indicator/NY.GNP.PCAP.PP.CD,open,not-started
+Development,GNI and GDP,GDP PPP (constant 2021 international $),predictor,2018-2022,yearly,Country,World Bank Open Data,https://data.worldbank.org/indicator/NY.GNP.PCAP.PP.CD,open,not-started
+Co-circulation,Influenza,Number of influenza detections (all types),predictor,2018-2023,weekly,Country,WHO FluNet,https://www.who.int/tools/flunet,open,not-started
+Co-circulation,Co-circulating diseases,Number of Diphtheria cases,predictor,2018-2022,yearly,Country,WHO GHO (VPD),https://apps.who.int/gho/data/node.main.WHS3_41?lang=en,open,not-started
+Co-circulation,Co-circulating diseases,Number of Measles cases,predictor,2018-2022,yearly,Country,WHO GHO (VPD),https://apps.who.int/gho/data/node.main.WHS3_41?lang=en,open,not-started
+Co-circulation,Co-circulating diseases,Number of neonatal Tetanus cases,predictor,2018-2022,yearly,Country,WHO GHO (VPD),https://apps.who.int/gho/data/node.main.WHS3_41?lang=en,open,not-started
+Co-circulation,Co-circulating diseases,Number of total Tetanus cases,predictor,2018-2022,yearly,Country,WHO GHO (VPD),https://apps.who.int/gho/data/node.main.WHS3_41?lang=en,open,not-started
+Co-circulation,Co-circulating diseases,Number of Pertussis cases,predictor,2018-2022,yearly,Country,WHO GHO (VPD),https://apps.who.int/gho/data/node.main.WHS3_41?lang=en,open,not-started
+Co-circulation,Co-circulating diseases,Number of total Rubella cases,predictor,2018-2022,yearly,Country,WHO GHO (VPD),https://apps.who.int/gho/data/node.main.WHS3_41?lang=en,open,not-started
+Immunisation,Supplementary immunisation activity (SIA),Total SIA campaigns,predictor,2018-2023,yearly,Admin 1,GPEI PolIS,https://extranet.who.int/polis/Account/Login,restricted,not-started
+Immunisation,Polio immunisation coverage,Polio (Pol3) immunization coverage among 1-year-olds (%),predictor,2018-2022,yearly,Country,WHO GHO,https://apps.who.int/gho/data/node.main.A831?lang=en,open,not-started
+Search engine,Google Trends,"Search interest for ""polio"" in local language (Afghanistan: Dari; Pakistan: Punjabi; Nigeria: English)",predictor,2018-2023,monthly,Admin 1,Google Trends,https://trends.google.com/trends/explore?date=2018-01-01%202024-07-20&geo=AF&q=polio&hl=en-GB,scraped,not-started

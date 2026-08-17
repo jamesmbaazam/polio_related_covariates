@@ -33,4 +33,56 @@ lights, annual ESA-CCI-LC 2000-2015, SRTM slope/elevation) remain available thro
 [REST API](https://hub.worldpop.org/rest/data/covariates) but are superseded by the R2024
 products above.
 
-- 
+# Shopping list
+
+Datasets we intend to pull together for easy use, in the same way as the WorldPop
+covariates above. Nothing here has been acquired yet.
+
+The list is taken from Table 11.1 ("Data Sources", pages 24-26) of `../main.pdf`, an MSc
+Health Data Science project report that models the non-polio AFP (NPAFP) rate in
+Afghanistan, Pakistan, and Nigeria over 2018-2023. It is a record of what that project
+used, not a commitment to the same model or the same countries.
+
+[`shopping_list.csv`](shopping_list.csv) is the machine-readable version and the source of
+truth: one row per variable, with `theme`, `topic`, `variable`, `role`, `time_range`,
+`temporal_resolution`, `spatial_level`, `provider`, `source_url`, `access`, and `status`.
+Update `status` there as datasets are acquired.
+
+## By provider
+
+| Provider | Variables | Access | Notes |
+| --- | --- | --- | --- |
+| [GPEI PolIS](https://extranet.who.int/polis/Account/Login) | 8 | **Restricted** | Login-gated WHO extranet. Supplies the NPAFP outcome, the under-15 population offset, stool adequacy, SIA counts, and the polio-case series the intervals are derived from. |
+| [WHO GHO](https://apps.who.int/gho/data/) | 16 | Open | Four separate nodes: [WASH](https://apps.who.int/gho/data/node.main.46?lang=en), [health financing](https://apps.who.int/gho/data/node.main.HEALTHFINANCING), [vaccine-preventable diseases](https://apps.who.int/gho/data/node.main.WHS3_41?lang=en), [Pol3 coverage](https://apps.who.int/gho/data/node.main.A831?lang=en). |
+| [World Food Programme](https://data.humdata.org/) | 6 | Open | Rainfall and NDVI at subnational level, via HDX. |
+| [ACLED](https://acleddata.com/data-export-tool/) | 2 | **Registration** | Free API key required; licence restricts redistribution, so the raw extract likely cannot be committed here. |
+| [World Bank Open Data](https://data.worldbank.org/indicator/NY.GNP.PCAP.PP.CD) | 2 | Open | GNI and GDP per capita, PPP. |
+| [UN IGME](https://childmortality.org/all-cause-mortality/data/download) | 1 | Open | Infant mortality rate. |
+| [WHO FluNet](https://www.who.int/tools/flunet) | 1 | Open | Influenza detections, weekly. |
+| [Our World in Data](https://ourworldindata.org/grapher/average-monthly-surface-temperature) | 1 | Open | Monthly surface temperature, derived from Copernicus ERA5. |
+| [Google Trends](https://trends.google.com/trends/) | 1 | **Scraped** | No official API. Values are relative and sampled, so repeated pulls are not reproducible. |
+
+## Acquisition constraints worth knowing before starting
+
+- **PolIS is the load-bearing dependency.** Eight variables, including the outcome and the
+  population offset, come from a login-gated WHO system. Without access, most of the polio
+  theme cannot be reproduced from open sources.
+- **ACLED and Google Trends cannot simply be committed** — one for licence reasons, the
+  other because the data are not stable between pulls. Both are better handled as scripted
+  fetches with a cached, dated snapshot.
+- **Most sources are national, not district-level.** Only the polio, rainfall, NDVI, and
+  conflict variables are Admin 2. The thesis disaggregated the rest downward by duplicating
+  the national value across districts and months, which manufactures no new information and
+  induces strong within-country correlation. Worth an explicit decision rather than
+  inheriting it by default.
+- **Known coverage gap:** the thesis reports that over half of the rainfall and NDVI data
+  points for Pakistan are missing from the WFP source.
+
+## Count discrepancy
+
+The table lists 37 rows. Excluding the NPAFP outcome, the under-15 population offset, and
+the polio-case count used only to derive the interval variables leaves 34 predictors, while
+the thesis text states 33. The likely cause is the polio-interval variables: the table gives
+three (district, province, country) but the prose in section 11.2.1 describes only two
+(province, country). The CSV keeps all three, following the table. Confirm against the
+thesis before treating 33 as authoritative.

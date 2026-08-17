@@ -68,3 +68,19 @@
 - [worlda11y](https://github.com/stvno/worlda11y)
 
 > This project aims to create a dataset of actual traveltime from any area of the world to its nearest town. It uses OpenStreetMap and OSRM to calculate the traveltime by car from 6 million randomly distributed points on the globe's landmass and islands to their nearest town.
+
+# Shopping list providers
+
+Sources behind the covariate shopping list in
+[`../covariates/shopping_list.csv`](../covariates/shopping_list.csv), taken from Table 11.1
+of `../main.pdf`. None have been acquired yet.
+
+- [GPEI Polio Information System (PolIS)](https://extranet.who.int/polis/Account/Login): the Global Polio Eradication Initiative's surveillance database, holding AFP and polio case records, under-15 population denominators, stool adequacy, and SIA campaign counts at district level. Login-gated WHO extranet, so access has to be arranged rather than downloaded.
+- [WHO Global Health Observatory](https://apps.who.int/gho/data/): national indicator repository. Four nodes are relevant — [water, sanitation and hygiene](https://apps.who.int/gho/data/node.main.46?lang=en), [health financing](https://apps.who.int/gho/data/node.main.HEALTHFINANCING), [vaccine-preventable communicable diseases](https://apps.who.int/gho/data/node.main.WHS3_41?lang=en), and [Pol3 immunisation coverage](https://apps.who.int/gho/data/node.main.A831?lang=en).
+- [WHO FluNet](https://www.who.int/tools/flunet): weekly influenza detections reported through the Global Influenza Surveillance and Response System.
+- [World Food Programme via HDX](https://data.humdata.org/dataset/?dataseries_name=WFP+-+Rainfall+Indicators+at+Subnational+Level): [rainfall](https://data.humdata.org/dataset/?dataseries_name=WFP+-+Rainfall+Indicators+at+Subnational+Level) and [NDVI](https://data.humdata.org/search?q=NDVI+at+Subnational+Level) indicators at subnational level, in dekadal (3 per month) form with long-term averages and anomalies. Also browsable through the [WFP Climate Explorer](https://dataviz.vam.wfp.org/asia-and-the-pacific/pakistan/climate-explorer). Known to be sparse for Pakistan.
+- [ACLED](https://acleddata.com/data-export-tool/): georeferenced conflict event and fatality records. Free registration gives an API key; the licence restricts redistribution, so extracts should be fetched by script rather than committed.
+- [UN IGME](https://childmortality.org/all-cause-mortality/data/download): UN Inter-agency Group for Child Mortality Estimation, source of the infant mortality rate.
+- [World Bank Open Data](https://data.worldbank.org/indicator/NY.GNP.PCAP.PP.CD): GNI and GDP per capita, PPP-adjusted, with a public API.
+- [Our World in Data — average monthly surface temperature](https://ourworldindata.org/grapher/average-monthly-surface-temperature): Copernicus ERA5 reanalysis reprocessed by OWID, downloadable as CSV.
+- [Google Trends](https://trends.google.com/trends/): relative search interest for "polio" in local languages. No official API, and the returned index is sampled and rescaled per query, so pulls are not reproducible without caching a dated snapshot.
