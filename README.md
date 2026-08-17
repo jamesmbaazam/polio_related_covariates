@@ -18,6 +18,19 @@ each dataset lives, what it covers, and how to get it. It does not hold the data
 Not everything listed is openly downloadable — some sources need registration or an
 account. Access constraints are noted per entry.
 
+## Contributing
+
+Additions and corrections are welcome — a catalogue is only useful while it stays current.
+
+- Put model covariates in [`covariates/`](covariates/README.md), and the portals or
+  publishers they come from in [`open_datasets/`](open_datasets/README.md).
+- Follow the surrounding format: a linked name, then a short description covering what the
+  dataset holds, its native spatial level, and how often it updates.
+- Describe the dataset itself rather than one particular use of it.
+- Note any access constraint — registration, a login, or a licence that limits
+  redistribution.
+- Check the link resolves, then open a pull request.
+
 ## Licence
 
 [MIT](LICENSE). This covers the catalogue itself; the datasets it points to carry their
