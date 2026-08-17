@@ -17,3 +17,8 @@ each dataset lives, what it covers, and how to get it. It does not hold the data
 
 Not everything listed is openly downloadable — some sources need registration or an
 account. Access constraints are noted per entry.
+
+## Licence
+
+[MIT](LICENSE). This covers the catalogue itself; the datasets it points to carry their
+own licences.
