@@ -69,18 +69,38 @@
 
 > This project aims to create a dataset of actual traveltime from any area of the world to its nearest town. It uses OpenStreetMap and OSRM to calculate the traveltime by car from 6 million randomly distributed points on the globe's landmass and islands to their nearest town.
 
-# Shopping list providers
+- [GPEI Polio Information System (PolIS)](https://extranet.who.int/polis/Account/Login)
 
-Sources behind the covariate shopping list in
-[`../covariates/shopping_list.csv`](../covariates/shopping_list.csv), taken from Table 11.1
-of `../main.pdf`. None have been acquired yet.
+> The Global Polio Eradication Initiative's surveillance database, holding AFP and confirmed poliovirus case records, under-15 population denominators, stool adequacy indicators, and supplementary immunisation activity counts down to district level. Hosted on the WHO extranet and login-gated, so access must be arranged rather than downloaded.
 
-- [GPEI Polio Information System (PolIS)](https://extranet.who.int/polis/Account/Login): the Global Polio Eradication Initiative's surveillance database, holding AFP and polio case records, under-15 population denominators, stool adequacy, and SIA campaign counts at district level. Login-gated WHO extranet, so access has to be arranged rather than downloaded.
-- [WHO Global Health Observatory](https://apps.who.int/gho/data/): national indicator repository. Four nodes are relevant — [water, sanitation and hygiene](https://apps.who.int/gho/data/node.main.46?lang=en), [health financing](https://apps.who.int/gho/data/node.main.HEALTHFINANCING), [vaccine-preventable communicable diseases](https://apps.who.int/gho/data/node.main.WHS3_41?lang=en), and [Pol3 immunisation coverage](https://apps.who.int/gho/data/node.main.A831?lang=en).
-- [WHO FluNet](https://www.who.int/tools/flunet): weekly influenza detections reported through the Global Influenza Surveillance and Response System.
-- [World Food Programme via HDX](https://data.humdata.org/dataset/?dataseries_name=WFP+-+Rainfall+Indicators+at+Subnational+Level): [rainfall](https://data.humdata.org/dataset/?dataseries_name=WFP+-+Rainfall+Indicators+at+Subnational+Level) and [NDVI](https://data.humdata.org/search?q=NDVI+at+Subnational+Level) indicators at subnational level, in dekadal (3 per month) form with long-term averages and anomalies. Also browsable through the [WFP Climate Explorer](https://dataviz.vam.wfp.org/asia-and-the-pacific/pakistan/climate-explorer). Known to be sparse for Pakistan.
-- [ACLED](https://acleddata.com/data-export-tool/): georeferenced conflict event and fatality records. Free registration gives an API key; the licence restricts redistribution, so extracts should be fetched by script rather than committed.
-- [UN IGME](https://childmortality.org/all-cause-mortality/data/download): UN Inter-agency Group for Child Mortality Estimation, source of the infant mortality rate.
-- [World Bank Open Data](https://data.worldbank.org/indicator/NY.GNP.PCAP.PP.CD): GNI and GDP per capita, PPP-adjusted, with a public API.
-- [Our World in Data — average monthly surface temperature](https://ourworldindata.org/grapher/average-monthly-surface-temperature): Copernicus ERA5 reanalysis reprocessed by OWID, downloadable as CSV.
-- [Google Trends](https://trends.google.com/trends/): relative search interest for "polio" in local languages. No official API, and the returned index is sampled and rescaled per query, so pulls are not reproducible without caching a dated snapshot.
+- [WHO Global Health Observatory](https://apps.who.int/gho/data/)
+
+> WHO's repository of national health indicators. Nodes relevant to polio work include [water, sanitation and hygiene](https://apps.who.int/gho/data/node.main.46?lang=en), [health financing](https://apps.who.int/gho/data/node.main.HEALTHFINANCING), [vaccine-preventable communicable diseases](https://apps.who.int/gho/data/node.main.WHS3_41?lang=en), and [Pol3 immunisation coverage](https://apps.who.int/gho/data/node.main.A831?lang=en). Indicators are national and mostly annual.
+
+- [WHO FluNet](https://www.who.int/tools/flunet)
+
+> Weekly national influenza detection counts reported through the Global Influenza Surveillance and Response System (GISRS), covering all influenza types.
+
+- [World Food Programme climate and vegetation indicators](https://data.humdata.org/dataset/?dataseries_name=WFP+-+Rainfall+Indicators+at+Subnational+Level)
+
+> Dekadal (three times monthly) [rainfall](https://data.humdata.org/dataset/?dataseries_name=WFP+-+Rainfall+Indicators+at+Subnational+Level) and [NDVI](https://data.humdata.org/search?q=NDVI+at+Subnational+Level) indicators at subnational (admin 2) level, each supplied as a current value, a long-term average, and a percentage anomaly. Distributed through the Humanitarian Data Exchange and browsable via the [WFP Climate Explorer](https://dataviz.vam.wfp.org/). Country coverage is uneven.
+
+- [ACLED](https://acleddata.com/data-export-tool/)
+
+> The Armed Conflict Location & Event Data Project: georeferenced, dated records of political violence, demonstrations and civilian targeting, with fatality counts. Aggregable to district-month. Free registration provides an API key; the licence restricts redistribution, so extracts are better fetched by script than committed.
+
+- [UN Inter-agency Group for Child Mortality Estimation (UN IGME)](https://childmortality.org/all-cause-mortality/data/download)
+
+> Harmonised national estimates of infant, neonatal and under-five mortality, published annually with uncertainty intervals.
+
+- [World Bank Open Data](https://data.worldbank.org/)
+
+> National development indicators including [GNI per capita](https://data.worldbank.org/indicator/NY.GNP.PCAP.PP.CD) and GDP in purchasing-power-parity terms, with a public API and bulk CSV downloads.
+
+- [Our World in Data](https://ourworldindata.org/)
+
+> Reprocessed and harmonised public datasets with CSV downloads per chart, including [average monthly surface temperature](https://ourworldindata.org/grapher/average-monthly-surface-temperature) derived from Copernicus ERA5 reanalysis.
+
+- [Google Trends](https://trends.google.com/trends/)
+
+> Relative search interest over time for a given term and region, available down to subnational (admin 1) level. There is no official API, and the returned index is sampled and rescaled per query, so results are not reproducible between pulls without caching a dated snapshot.

@@ -33,56 +33,65 @@ lights, annual ESA-CCI-LC 2000-2015, SRTM slope/elevation) remain available thro
 [REST API](https://hub.worldpop.org/rest/data/covariates) but are superseded by the R2024
 products above.
 
-# Shopping list
+# Additional covariates
 
-Datasets we intend to pull together for easy use, in the same way as the WorldPop
-covariates above. Nothing here has been acquired yet.
+Candidate covariates for polio modelling, grouped by theme. Each entry names the dataset
+and its publisher; the publishers themselves are catalogued in
+[`../open_datasets/README.md`](../open_datasets/README.md).
 
-The list is taken from Table 11.1 ("Data Sources", pages 24-26) of `../main.pdf`, an MSc
-Health Data Science project report that models the non-polio AFP (NPAFP) rate in
-Afghanistan, Pakistan, and Nigeria over 2018-2023. It is a record of what that project
-used, not a commitment to the same model or the same countries.
+## Polio surveillance
 
-[`shopping_list.csv`](shopping_list.csv) is the machine-readable version and the source of
-truth: one row per variable, with `theme`, `topic`, `variable`, `role`, `time_range`,
-`temporal_resolution`, `spatial_level`, `provider`, `source_url`, `access`, and `status`.
-Update `status` there as datasets are acquired.
+- [Non-polio AFP cases](https://extranet.who.int/polis/Account/Login): count of acute flaccid paralysis cases with a non-polio final diagnosis, reported monthly at district (admin 2) level. Published through GPEI's Polio Information System (PolIS), which is login-gated.
+- [Confirmed polio cases](https://extranet.who.int/polis/Account/Login): individual wild and variant poliovirus cases (including VDPV, aVDPV2 and cVDPV2) carrying an event date and x-y coordinates. Also from PolIS.
+- [Stool adequacy](https://extranet.who.int/polis/Account/Login): percentage of AFP cases with adequate stool specimens, combining specimen condition and collection timeliness, reported annually at district level. A completeness-of-investigation indicator from PolIS.
+- [Supplementary immunisation activities (SIAs)](https://extranet.who.int/polis/Account/Login): count of polio vaccination campaigns, reported annually at province (admin 1) level. From PolIS.
 
-## By provider
+Time since the last confirmed case, at district, province or country level, is not published
+as a dataset but is straightforward to derive from the confirmed-case series above.
 
-| Provider | Variables | Access | Notes |
-| --- | --- | --- | --- |
-| [GPEI PolIS](https://extranet.who.int/polis/Account/Login) | 8 | **Restricted** | Login-gated WHO extranet. Supplies the NPAFP outcome, the under-15 population offset, stool adequacy, SIA counts, and the polio-case series the intervals are derived from. |
-| [WHO GHO](https://apps.who.int/gho/data/) | 16 | Open | Four separate nodes: [WASH](https://apps.who.int/gho/data/node.main.46?lang=en), [health financing](https://apps.who.int/gho/data/node.main.HEALTHFINANCING), [vaccine-preventable diseases](https://apps.who.int/gho/data/node.main.WHS3_41?lang=en), [Pol3 coverage](https://apps.who.int/gho/data/node.main.A831?lang=en). |
-| [World Food Programme](https://data.humdata.org/) | 6 | Open | Rainfall and NDVI at subnational level, via HDX. |
-| [ACLED](https://acleddata.com/data-export-tool/) | 2 | **Registration** | Free API key required; licence restricts redistribution, so the raw extract likely cannot be committed here. |
-| [World Bank Open Data](https://data.worldbank.org/indicator/NY.GNP.PCAP.PP.CD) | 2 | Open | GNI and GDP per capita, PPP. |
-| [UN IGME](https://childmortality.org/all-cause-mortality/data/download) | 1 | Open | Infant mortality rate. |
-| [WHO FluNet](https://www.who.int/tools/flunet) | 1 | Open | Influenza detections, weekly. |
-| [Our World in Data](https://ourworldindata.org/grapher/average-monthly-surface-temperature) | 1 | Open | Monthly surface temperature, derived from Copernicus ERA5. |
-| [Google Trends](https://trends.google.com/trends/) | 1 | **Scraped** | No official API. Values are relative and sampled, so repeated pulls are not reproducible. |
+## Environment
 
-## Acquisition constraints worth knowing before starting
+- [Rainfall indicators at subnational level](https://data.humdata.org/dataset/?dataseries_name=WFP+-+Rainfall+Indicators+at+Subnational+Level): dekadal (three times a month) rainfall at admin 2, supplied as a rolling one-month aggregation in mm, a 20-year long-term average, and a percentage anomaly against that average. Published by the World Food Programme via HDX.
+- [NDVI at subnational level](https://data.humdata.org/search?q=NDVI+at+Subnational+Level): normalised difference vegetation index on the same dekadal, admin 2 footprint, again as current value, long-term average and percentage anomaly. Also WFP via HDX.
+- [Average monthly surface temperature](https://ourworldindata.org/grapher/average-monthly-surface-temperature): national monthly mean surface temperature in degrees Celsius, from Copernicus ERA5 reanalysis reprocessed by Our World in Data.
 
-- **PolIS is the load-bearing dependency.** Eight variables, including the outcome and the
-  population offset, come from a login-gated WHO system. Without access, most of the polio
-  theme cannot be reproduced from open sources.
-- **ACLED and Google Trends cannot simply be committed** — one for licence reasons, the
-  other because the data are not stable between pulls. Both are better handled as scripted
-  fetches with a cached, dated snapshot.
-- **Most sources are national, not district-level.** Only the polio, rainfall, NDVI, and
-  conflict variables are Admin 2. The thesis disaggregated the rest downward by duplicating
-  the national value across districts and months, which manufactures no new information and
-  induces strong within-country correlation. Worth an explicit decision rather than
-  inheriting it by default.
-- **Known coverage gap:** the thesis reports that over half of the rainfall and NDVI data
-  points for Pakistan are missing from the WFP source.
+## Demographic
 
-## Count discrepancy
+- [Population under 15](https://extranet.who.int/polis/Account/Login): monthly district-level under-15 population, used as the denominator for AFP rates. From PolIS. [WorldPop age and sex structures](https://hub.worldpop.org/project/categories?id=8) is the open alternative.
 
-The table lists 37 rows. Excluding the NPAFP outcome, the under-15 population offset, and
-the polio-case count used only to derive the interval variables leaves 34 predictors, while
-the thesis text states 33. The likely cause is the polio-interval variables: the table gives
-three (district, province, country) but the prose in section 11.2.1 describes only two
-(province, country). The CSV keeps all three, following the table. Confirm against the
-thesis before treating 33 as authoritative.
+## Health system
+
+- [Infant mortality rate](https://childmortality.org/all-cause-mortality/data/download): deaths per 1,000 live births, national and annual, from the UN Inter-agency Group for Child Mortality Estimation. Commonly used as a summary indicator of health system performance.
+- [Health financing](https://apps.who.int/gho/data/node.main.HEALTHFINANCING): national annual health expenditure indicators, including current health expenditure as a share of GDP and domestic general government health expenditure as a share of both government expenditure and GDP. WHO Global Health Observatory.
+
+## Conflict
+
+- [Conflict events and fatalities](https://acleddata.com/data-export-tool/): georeferenced counts of political violence and demonstration events, and associated fatalities, aggregable to district-month. From ACLED; free registration is required and the licence restricts redistribution.
+
+## Development
+
+- [Water, sanitation and hygiene](https://apps.who.int/gho/data/node.main.46?lang=en): national annual coverage indicators — population with basic handwashing facilities at home, using at least basic sanitation, practising open defecation, using at least basic drinking water, and using safely managed drinking water, all as percentages. WHO Global Health Observatory.
+- [GNI and GDP per capita](https://data.worldbank.org/indicator/NY.GNP.PCAP.PP.CD): purchasing-power-parity income and output per head, national and annual, from World Bank Open Data.
+
+## Co-circulating disease
+
+- [Influenza detections](https://www.who.int/tools/flunet): weekly national counts of influenza detections across all types, from WHO FluNet and the Global Influenza Surveillance and Response System.
+- [Vaccine-preventable communicable diseases](https://apps.who.int/gho/data/node.main.WHS3_41?lang=en): national annual case counts for diphtheria, measles, neonatal and total tetanus, pertussis and rubella. WHO Global Health Observatory. Diphtheria and tetanus can themselves present as acute flaccid paralysis.
+
+## Immunisation
+
+- [Pol3 immunisation coverage](https://apps.who.int/gho/data/node.main.A831?lang=en): percentage of one-year-olds who received three doses of polio vaccine, national and annual. WHO Global Health Observatory.
+
+## Search activity
+
+- [Google Trends search interest](https://trends.google.com/trends/): relative interest over time for polio-related search terms, available monthly at province (admin 1) level. There is no official API, and the index is sampled and rescaled per query, so repeated pulls do not reproduce exactly; cache a dated snapshot.
+
+## Notes on coverage and resolution
+
+Only the polio, rainfall, NDVI and conflict datasets above are natively subnational. The
+rest are national-annual, so using them alongside district-month data means either
+aggregating the outcome upward or duplicating national values downward — the latter adds
+no information and induces strong within-country correlation.
+
+The WFP rainfall and NDVI series are known to have substantial gaps in some countries;
+check availability for the countries of interest before relying on them.
