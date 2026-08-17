@@ -21,6 +21,10 @@ account. Access constraints are noted per entry.
 ## Contributing
 
 Additions and corrections are welcome — a catalogue is only useful while it stays current.
+You can [raise an issue](https://github.com/jamesmbaazam/polio_related_covariates/issues),
+open a pull request, or email <james.m.azam@gmail.com>.
+
+If you are sending a pull request:
 
 - Put model covariates in [`covariates/`](covariates/README.md), and the portals or
   publishers they come from in [`open_datasets/`](open_datasets/README.md).
@@ -29,7 +33,7 @@ Additions and corrections are welcome — a catalogue is only useful while it st
 - Describe the dataset itself rather than one particular use of it.
 - Note any access constraint — registration, a login, or a licence that limits
   redistribution.
-- Check the link resolves, then open a pull request.
+- Check the link resolves before opening the pull request.
 
 ## Licence
 
